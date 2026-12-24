@@ -1,0 +1,3 @@
+# Optional extras for the scan check (Phase 10). E57, LAS, PLY, PCD and text scans are read without them.
+laspy[lazrs]>=2.5   # LAZ (compressed LAS) scans
+pye57>=0.4          # E57 through libE57Format; the built-in E57 reader is used when it is not installed

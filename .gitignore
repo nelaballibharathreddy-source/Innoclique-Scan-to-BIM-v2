@@ -1,0 +1,21 @@
+# Set up on each computer by scripts/setup_innoclique.ps1 (not kept in Git)
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+# The server's run-time data: uploaded drawings, scans and generated projects
+backend/data/
+# Run-time logs, and the zips and logs made by the scripts folder
+backend/server_log.txt
+backend/server_errors.txt
+backend/photo_support_install.log
+scripts/*.zip
+scripts/*log*.txt
+# Local keys of the website's tools
+frontend/website/*_key.txt
+# Client-derived files kept out of the public repository (they come with the project zip only)
+backend/demo_projects/spurthi/
+samples/scans-and-photos/DSP-DCP-*
+samples/scans-and-photos/plant-room-test-scan.e57
+samples/scans-and-photos/synthetic-test-scan_1-Architectural.e57

@@ -1,0 +1,45 @@
+INNOCLIQUE TEST DRAWINGS
+========================
+
+Drawings for testing the 3D model generator. They were drawn for Innoclique by the scripts in
+samples/drawing-generators (no client drawings, nothing real), so they are safe to share and to test with.
+
+ONE FOLDER = ONE BUILDING = ONE PROJECT
+Each folder below holds the drawings of one test building. Upload one folder (or its .zip from the
+"Zips (one per building)" folder) per project. Do not choose this whole kit folder at once: it holds
+11 different test buildings, which would be mixed into one model.
+
+HOW TO TEST
+1. Start the site:  .\scripts\start_innoclique.ps1  (in the project folder), open http://localhost:8000
+2. Go to "3D Model" in the menu, keep "New project" selected.
+3. Click "choose a folder" and pick ONE of the folders below (or drop the folder, or its .zip, on the box).
+   The project takes the folder's name.
+4. Choose the project type shown below, press "Generate 3D model", and compare with "Expect".
+
+Note: the DWG folders need the free ODA File Converter installed on that laptop. The DXF folders have
+the same drawings and need nothing extra.
+
+
+FOLDER                              TYPE                  EXPECT
+Office building (mixed DWG, DXF, PDF)  Building           ONE building in three formats: ground floor as DWG + PDF,
+                                                          first floor as DXF + PDF. Expect the whole 2-floor model
+                                                          (724 elements) as below. The DWG and DXF build it; the PDFs
+                                                          are prints of the same plans, kept as reference.
+Office building (DWG, 2 floors)     Building              2 floors, 92 walls, 48 columns, 20 doors, 30 windows,
+                                                          a staircase, a lift, office desks and meeting tables
+Office building (DXF, 2 floors)     Building              the same as the DWG folder
+2BHK house (DWG)                    Building              1 floor, 27 walls, 16 columns, 7 doors, 9 windows, furniture
+2BHK house (DXF)                    Building              the same as the DWG folder
+2BHK house (PDF)                    Building              1 floor, 28 walls, 16 columns, 7 doors, 9 windows, furniture
+G+1 house (PDF, 2 floors)           Building              2 floors, 55 walls, staircase, gable roof, gutters, downpipes
+House (IFC, 2 storeys)              Building              2 storeys, walls, doors, windows, slabs, columns, furniture
+Office tower (IFC, 6 storeys)       Building              six-storey glass office (840 elements), roof-top plant
+Thermal power plant (PDF)           Power station         buildings, cooling towers, chimneys, transformers, tanks
+Cell tower 40 m (PDF)               Cell / telecom tower  40 m lattice tower, platforms, antennas, ladder, foundation
+Water dam (PDF)                     Water dam             dam blocks, spillway gates, reservoir water
+
+All 12 were checked on 30 Nov 2026: each one built its model.
+
+MIXED FORMATS
+One building's files can be of different formats. The model is built from the best one in the project:
+an IFC if there is one, otherwise the DWG / DXF plans, otherwise the PDF plans. The other files are kept.

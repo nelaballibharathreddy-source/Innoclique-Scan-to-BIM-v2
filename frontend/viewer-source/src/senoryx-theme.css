@@ -1,0 +1,161 @@
+/* Senoryx theme (https://senoryx.com): deep navy surfaces, green actions, cyan details, Archivo + Martian Mono.
+   Loaded after the app's own stylesheet, so it only overrides colours, fonts and a few surfaces. */
+:root {
+  color-scheme: dark;
+  --bg: #0A1022;
+  --bg-2: #0D1530;
+  --surface: #111B38;
+  --surface-2: #16224A;
+  --line: rgba(150, 172, 255, 0.14);
+  --line-2: rgba(150, 172, 255, 0.26);
+  --ink: #EEF3FF;
+  --ink-2: #C9D3EE;
+  --muted: #A9B4D3;
+  --faint: #7F8BB0;
+  --blue: #2EDCF2;
+  --blue-2: #5FE6F6;
+  --blue-soft: rgba(46, 220, 242, 0.10);
+  --orange: #8BE36F;
+  --orange-2: #A6EE8F;
+  --orange-soft: rgba(139, 227, 111, 0.12);
+  --teal: #2EDCF2;
+  --teal-2: #8BE36F;
+  --ok: #8BE36F;
+  --warn: #F6B73C;
+  --bad: #FF8B7B;
+  --on-green: #07140A;
+  --shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(238, 243, 255, 0.04);
+  --head: Archivo, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --body: Archivo, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: 'Martian Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  color: var(--ink-2);
+  background: var(--bg);
+}
+html { background: var(--bg); scrollbar-color: #2A3760 var(--bg); }
+body {
+  color: var(--ink-2);
+  background:
+    radial-gradient(60% 50% at 80% 0%, rgba(46, 220, 242, 0.10), rgba(139, 227, 111, 0.04) 45%, transparent 70%),
+    var(--bg);
+  background-repeat: no-repeat;
+  background-size: 100% 900px, 100% 100%;
+}
+body.embedded { background: transparent; }
+/* Inside the CAD/Revit page the frame shows that page's background. */
+html:has(body.embedded) { background: transparent; }
+h1, h2, h3, h4 { color: var(--ink); }
+::selection { background: rgba(139, 227, 111, 0.28); color: #fff; }
+
+/* Header */
+.site-header { background: rgba(10, 16, 34, 0.86); border-bottom: 1px solid var(--line); box-shadow: none; }
+.brand img { height: 30px; }
+.footer-logo { height: 28px; }
+.site-links { color: var(--muted); font-weight: 500; }
+.site-links a:hover, .site-links a.on { color: var(--ink); }
+.site-links a.on { box-shadow: inset 0 -2px 0 var(--orange); }
+.scan-btn { background: var(--orange); color: var(--on-green); font-weight: 620; box-shadow: none; }
+.scan-btn:hover { background: var(--orange-2); }
+.engine.online i { background: var(--ok); box-shadow: 0 0 0 3px rgba(139, 227, 111, 0.2); }
+.engine.offline i { background: var(--warn); box-shadow: 0 0 0 3px rgba(246, 183, 60, 0.2); }
+
+/* Buttons */
+.btn-quiet { background: rgba(150, 172, 255, 0.06); border: 1px solid var(--line-2); color: var(--ink); font-weight: 600; }
+.btn-quiet:hover { border-color: rgba(139, 227, 111, 0.6); background: rgba(139, 227, 111, 0.08); }
+.btn-quiet b { color: var(--blue); background: var(--blue-soft); }
+.icon-btn { background: rgba(150, 172, 255, 0.06); border-color: var(--line-2); color: var(--muted); }
+.icon-btn:hover { color: var(--ink); border-color: rgba(150, 172, 255, 0.4); }
+.cta, .primary { background: var(--orange); color: var(--on-green); font-weight: 650; }
+.cta { box-shadow: 0 14px 34px -16px rgba(139, 227, 111, 0.65); }
+.cta:hover:not(:disabled), .primary:hover:not(:disabled) { background: var(--orange-2); }
+.cta:disabled { background: rgba(139, 227, 111, 0.32); color: rgba(7, 20, 10, 0.75); box-shadow: none; }
+.loader.light { border-color: rgba(7, 20, 10, 0.3); border-top-color: var(--on-green); }
+.link { color: var(--blue); }
+
+/* Menus */
+.menu-panel { background: #111B38; border-color: var(--line-2); box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.8); }
+.menu-item { color: var(--ink-2); }
+.menu-item:hover { background: rgba(150, 172, 255, 0.07); }
+.menu-item.on { background: rgba(139, 227, 111, 0.10); }
+.menu-icon { background: var(--blue-soft); color: var(--blue); }
+
+/* Hero */
+.hero::before {
+  background:
+    radial-gradient(55% 70% at 78% 40%, rgba(46, 220, 242, 0.13), rgba(139, 227, 111, 0.06) 40%, transparent 65%),
+    radial-gradient(rgba(150, 172, 255, 0.15) 1px, transparent 1.2px) 0 0 / 22px 22px,
+    var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.kicker { color: var(--teal); font: 500 0.7rem var(--mono); letter-spacing: 0.09em; text-transform: uppercase; }
+.hero h1 { font-weight: 640; letter-spacing: -0.028em; }
+.hero h1 .accent {
+  background: linear-gradient(90deg, #2EDCF2, #8BE36F);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lead { color: var(--muted); }
+.checks li { color: var(--ink-2); }
+.checks svg { color: var(--orange); }
+
+/* Upload card */
+.upload-card, .workspace {
+  background: linear-gradient(#111B38, #0E1734);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 40px 90px -40px rgba(46, 220, 242, 0.35), inset 0 1px 0 rgba(238, 243, 255, 0.05);
+}
+.tabs { background: rgba(150, 172, 255, 0.05); }
+.tabs button { color: var(--muted); }
+.tabs button.on { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.dropzone { background: rgba(150, 172, 255, 0.04); border-color: rgba(150, 172, 255, 0.32); }
+.dropzone:hover { border-color: var(--orange); }
+.dropzone.drag { background: rgba(139, 227, 111, 0.08); border-color: var(--orange); }
+.dropzone.has-files { background: rgba(46, 220, 242, 0.07); border-color: rgba(46, 220, 242, 0.42); }
+.drop-icon { background: var(--surface-2); color: var(--blue); box-shadow: none; }
+.drop-text strong { color: var(--ink); }
+.drop-text .warn-line { color: var(--warn); background: rgba(246, 183, 60, 0.10); border-color: rgba(246, 183, 60, 0.35); }
+.picked em { color: var(--blue); background: rgba(46, 220, 242, 0.08); border-color: rgba(46, 220, 242, 0.3); }
+input, select { background: #0D1530; color: var(--ink); border-color: var(--line-2); }
+select option { background: #111B38; color: var(--ink); }
+input:focus, select:focus { border-color: rgba(139, 227, 111, 0.75); box-shadow: 0 0 0 4px rgba(139, 227, 111, 0.14); }
+input[type='checkbox'] { accent-color: var(--orange); }
+
+/* Sample model */
+.showcase-stage {
+  border-color: var(--line-2);
+  background: radial-gradient(120% 90% at 50% 18%, #1B2A55 0%, #111B38 50%, #0A1022 100%);
+  box-shadow: 0 40px 90px -40px rgba(46, 220, 242, 0.35);
+}
+.showcase-tag { background: rgba(17, 27, 56, 0.9); border-color: var(--line-2); color: var(--muted); }
+.seg { background: rgba(150, 172, 255, 0.05); border-color: var(--line-2); }
+.seg-label { color: var(--faint); }
+.seg button { color: var(--ink-2); }
+.seg button:hover { background: rgba(150, 172, 255, 0.08); }
+.seg button.on { background: var(--orange); color: var(--on-green); }
+
+/* Project workspace and progress */
+.project-icon { background: var(--orange-soft); color: var(--orange); }
+.result, .progress-card { background: rgba(150, 172, 255, 0.05); border-color: var(--line); }
+.result strong, .progress-head strong { color: var(--ink); }
+.result.ok { background: rgba(139, 227, 111, 0.08); border-color: rgba(139, 227, 111, 0.35); }
+.result.bad { background: rgba(255, 139, 123, 0.08); border-color: rgba(255, 139, 123, 0.35); }
+.result-icon { color: var(--on-green); }
+.result.bad .result-icon { color: #2A0A06; }
+.progress-pct { color: var(--orange); }
+.progress-bar { background: rgba(150, 172, 255, 0.12); }
+.progress-bar i { background: linear-gradient(90deg, #2EDCF2, #8BE36F); }
+.viewer-card { border-top-color: var(--line); }
+.viewer-hint::before { background: var(--orange); }
+.more { background: rgba(150, 172, 255, 0.04); border-color: var(--line); }
+.more summary { color: var(--ink-2); }
+.more summary::before { background: rgba(150, 172, 255, 0.08); color: var(--blue); }
+.steps li { color: var(--ink); }
+.table th { color: var(--faint); border-bottom-color: var(--line); }
+.table td { border-bottom-color: var(--line); }
+.note { background: rgba(150, 172, 255, 0.05); border-color: var(--line); }
+.note.warn { color: var(--warn); background: rgba(246, 183, 60, 0.08); border-color: rgba(246, 183, 60, 0.3); }
+.empty { border-color: var(--line-2); }
+.loader { border-color: var(--line-2); border-top-color: var(--orange); }
+
+/* Footer */
+footer { background: #070C1A; border-top: 1px solid var(--line); color: var(--muted); }
+footer h4 { color: var(--ink); }
+footer a:hover { color: var(--ink); }

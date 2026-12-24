@@ -1,0 +1,34 @@
+INNOCLIQUE - CAD vs Revit checker, 3D BIM model generator, Scan to BIM
+=======================================================================
+
+Run it on any Windows 10 or 11 laptop:
+
+  1. Open this folder in VS Code (File > Open Folder > Innoclique-Merged).
+  2. Press F5   (or Ctrl+Shift+B).
+     The FIRST time it installs everything it needs by itself (Python 3.11 and the
+     server packages, about 5-10 minutes, needs the internet) and offers to install the
+     free DWG converter: answer Y.
+  3. The site opens at http://localhost:8000 when it is ready.
+     Keep the VS Code terminal open while you use it. Ctrl+C stops it.
+  4. See the Scan to BIM result straight away: open 3D Model on the site and click the
+     project "spurthi" (it comes with this zip, ready-made). Its 3D view opens in
+     "Scan + model" with the plant-room scan: the see-through model, the pipes, the scan's
+     points and the scan check's colours (Matches the scan, Off position, Not found,
+     Outside scanned area). In the Scan check panel under the 3D view pick
+     "1-Architectural-simulated-scan.e57" to see the whole building checked.
+
+Your own drawings: make a new project, upload the drawings (add the MEP piping DXF for
+pipes) and press Generate 3D model, then Scan check > Upload a scan (or the toolbar's Scan
+button). The scan is placed on the model by itself and shown in Scan + model (see-through
+model with the scan), without comparing. Press Compare with the model to compare it
+(green: matches the scan, "Not in model" labels, report).
+Test files for that: samples\scans-and-photos (scans, the piping DXF) and samples\test-drawings.
+
+Without VS Code: double-click "Start Innoclique.bat" (and "Stop Innoclique.bat" to stop).
+  If Windows asks "The publisher could not be verified", click Run (it asks once, for unzipped files).
+If something is broken: double-click "Set up Innoclique.bat", then press F5 again.
+
+More: README.md (Folders, and Troubleshooting at the end) and docs\RUN_IN_VSCODE.md.
+
+Folders: backend (the server), frontend (the website and the 3D page), scripts (what the .bat
+files run, Run all tests), samples (test drawings, scans, photos), docs, archive (old copies).

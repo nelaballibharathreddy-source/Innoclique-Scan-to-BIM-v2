@@ -1,0 +1,2 @@
+# Test drawings are kept byte for byte (no line-ending conversion of DXF / IFC text files)
+samples/** -text
